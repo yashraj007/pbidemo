@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Olympics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3801281e-f899-4c58-baf7-2046c52fb74e"
+  }
+}

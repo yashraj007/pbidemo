@@ -1,0 +1,4 @@
+relationship AutoDetected_6d340b37-ec84-40b5-af0c-3cabbbc910e0
+	fromColumn: Athlete_Events.NOC
+	toColumn: Country_Definitions.NOC
+

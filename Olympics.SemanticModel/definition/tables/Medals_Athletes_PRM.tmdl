@@ -1,0 +1,56 @@
+table Medals_Athletes_PRM
+	lineageTag: 8175acef-e090-4c22-bef3-d595748f64d5
+
+	column Medals_Athletes_PRM
+		lineageTag: df7bd203-0238-49e6-902c-c9847dcd643f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Medals_Athletes_PRM Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Medals_Athletes_PRM Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medals_Athletes_PRM Fields'
+		isHidden
+		lineageTag: 3e269a69-3f0c-4e1b-91fb-186a4d72c4d4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Medals_Athletes_PRM Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medals_Athletes_PRM Order'
+		isHidden
+		formatString: 0
+		lineageTag: bd648831-4a62-4405-a445-66f998c852f0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: a6dc3bc3-bc7f-4558-9c1c-9584581d7501
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medals_Athletes_PRM = calculated
+		mode: import
+		source =
+				{
+				    ("Medals", NAMEOF('Measure_Table'[Total_Medals]), 0,"Medals"),
+				    ("Athlets", NAMEOF('Measure_Table'[Total_Athlets]), 1,"Athletes")
+				}
+
+	annotation PBI_Id = e38926cb145140cdaed4a377e1260185
+

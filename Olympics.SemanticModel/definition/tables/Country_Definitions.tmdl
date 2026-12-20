@@ -1,0 +1,43 @@
+table Country_Definitions
+	lineageTag: 58326ebc-977b-41f1-9daa-e7ca3159bdfb
+
+	column NOC
+		dataType: string
+		lineageTag: e6b0513e-5c7f-4584-97bc-dff46ff895f9
+		summarizeBy: none
+		sourceColumn: NOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 5f21260c-5c56-4148-8916-6248d8bd232f
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: d612d257-5d73-4483-945f-b873d1b6112a
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country_Definitions = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Power BI projects\Olympics\Olympic_Athletes\country_definitions.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}, "en-US"),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed column type", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"NOC", type text}, {"region", type text}, {"notes", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"region", "Region"}})
+				in
+				  #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

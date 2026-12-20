@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a3c8a3d0aa4b29013994",
+  "position": {
+    "x": 201.18451025056947,
+    "y": 26.241457858769934,
+    "z": 1000,
+    "height": 91.845102505694769,
+    "width": 761.002277904328,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "OLYMPIC GAMES",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "25pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "GLOBAL MEDAL & ATHLETE INSIGHTS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,137 @@
+table Athlete_Events
+	lineageTag: 55c792ce-4cb7-4caf-b5ab-2796ac00c75b
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 99081532-bbc5-42f1-9fc4-45ae8095b4e7
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 2caf9cd8-1620-4625-b05d-15c949aed5c2
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		lineageTag: b823d00b-8549-4444-a372-af1aabccdcfa
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: string
+		lineageTag: fa4a42b7-3e6a-4ca2-80ed-0c9395f1b610
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Height
+		dataType: string
+		lineageTag: bd98b4b8-bf1a-4c4f-8d71-2e06d4400eb0
+		summarizeBy: none
+		sourceColumn: Height
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: string
+		lineageTag: d8d452aa-1df0-4431-9a52-59821858a17a
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 12fb8b6e-124f-4c48-a378-21c9b6d34d5e
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOC
+		dataType: string
+		lineageTag: 9291f546-c8df-4321-8be0-095b098f6c47
+		summarizeBy: none
+		sourceColumn: NOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Games
+		dataType: string
+		lineageTag: 2f4a3245-b24b-492f-a20c-f1dbeb6c5632
+		summarizeBy: none
+		sourceColumn: Games
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f6ae96a8-a882-49ca-a539-90c7e4ed10c0
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: feec4c56-7842-493e-afe6-9114121a76d0
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 55f2394d-d086-481a-bdcd-1a19549ef1e2
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sport
+		dataType: string
+		lineageTag: 2592f3a1-a9eb-4f5e-a2ad-d2f2a181da6d
+		summarizeBy: none
+		sourceColumn: Sport
+
+		annotation SummarizationSetBy = Automatic
+
+	column Event
+		dataType: string
+		lineageTag: a6de70a5-4b8b-4958-a12f-01d57df65cf9
+		summarizeBy: none
+		sourceColumn: Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column Medal
+		dataType: string
+		lineageTag: 55cf24ee-2bb5-4678-b57f-964c0f3ab3a0
+		summarizeBy: none
+		sourceColumn: Medal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Athlete_Events = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\Power BI projects\Olympics\Olympic_Athletes\athlete_events.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ID", Int64.Type}, {"Name", type text}, {"Sex", type text}, {"Age", type text}, {"Height", type text}, {"Weight", type text}, {"Team", type text}, {"NOC", type text}, {"Games", type text}, {"Year", Int64.Type}, {"Season", type text}, {"City", type text}, {"Sport", type text}, {"Event", type text}, {"Medal", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
